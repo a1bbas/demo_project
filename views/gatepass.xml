@@ -1,0 +1,21 @@
+<odoo>
+    <data>
+        <record id="view_picking_form_inherit_gate_pass" model="ir.ui.view">
+            <field name="name">stock.picking.form.inherit.gate.pass</field>
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <field name="has_gate_pass" invisible="1"/>
+                    <button
+                            name="action_open_gate_pass_wizard"
+                            type="object"
+                            string="Gate Pass"
+                            class="btn btn-secondary"
+                            attrs="{'invisible': ['|', ('state', '!=', 'done'), ('has_gate_pass', '=', True)]}"
+                    />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,99 @@
+<odoo>
+    <!-- Report Action Definition -->
+    <report
+            id="report_gate_pass"
+            model="gate.pass"
+            string="Gate Pass"
+            report_type="qweb-pdf"
+            name="gate_pass.report_gate_pass_template"
+            file="gate_pass.report_gate_pass_template"
+            print_report_name="'Gate Pass - %s' % (object.name)"
+    />
+
+    <!-- QWeb Template for the Gate Pass PDF Report -->
+    <template id="report_gate_pass_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <main>
+                    <div class="page">
+                        <h2 style="text-align: center;">Gate Pass</h2>
+                        <t t-if="docs">
+                            <table class="table table-sm" style="width: 100%; border: 1px solid #ddd;">
+                                <tbody>
+                                    <tr>
+                                        <th style="width: 30%;"><b>Gate Pass Code:</b></th>
+                                        <td>
+                                            <t t-esc="docs.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Partner:</th>
+                                        <td>
+                                            <t t-esc="docs.partner_id.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Delivery Order:</th>
+                                        <td>
+                                            <t t-esc="docs.picking_id.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Date:</th>
+                                        <td>
+                                            <t t-esc="docs.date"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Lot:</th>
+                                        <td>
+                                            <t t-esc="docs.lot_id"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Product:</th>
+                                        <td>
+                                            <t t-foreach="docs.product_ids" t-as="product">
+                                                <div>
+                                                    <t t-esc="product.name"/>
+                                                </div>
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Notes:</th>
+                                        <td>
+                                            <t t-esc="docs.notes"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Status:</th>
+                                        <td>
+                                            <t t-if="docs.state == 'waiting_approval'">
+                                                <b>Not Approved</b>
+                                            </t>
+                                            <t t-if="docs.state == 'approved'">
+                                                <b>Approved</b>
+                                            </t>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <!-- Issued By section after the table -->
+                        <t t-if="docs.create_uid">
+                            <div style="margin-top: 40px; text-align: right;">
+                                <strong>Issued By:</strong>
+                                <t t-esc="docs.create_uid.name"/>
+                            </div>
+                        </t>
+
+
+                    </div>
+                </main>
+            </t>
+        </t>
+    </template>
+</odoo>
