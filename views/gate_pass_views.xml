@@ -1,136 +1,101 @@
 <odoo>
     <data>
 
-        <!-- Gate Pass Tree View -->
+        <!-- Tree View for Gate Pass -->
         <record id="view_gate_pass_tree" model="ir.ui.view">
             <field name="name">gate.pass.tree</field>
             <field name="model">gate.pass</field>
             <field name="arch" type="xml">
                 <tree>
-                    <field name="picking_id" optional="show"/>
-                    <field name="name" optional="show"/>
-                    <field name="partner_id" optional="show"/>
-                    <field name="product_ids" optional="show"/>
-                    <field name="product_qty" optional="show"/>
-                    <field name="date" optional="show"/>
-                    <field name="lot_id" optional="show"/>
-                    <field name="state" optional="show"/>
-                    <field name="notes" optional="show"/>
+                    <field name="name"/>
+                    <field name="picking_id"/>
+                    <field name="partner_id" />
+                    <field name="total_quantity"/>
+                    <field name="approved"/>
                 </tree>
             </field>
         </record>
 
-
-        <!-- Gate Pass Search View -->
-        <record id="view_gate_pass_search" model="ir.ui.view">
-            <field name="name">gate.pass.search</field>
-            <field name="model">gate.pass</field>
-            <field name="arch" type="xml">
-                <search>
-                    <field name="picking_id"/>
-                    <field name="name"/>
-                    <field name="partner_id"/>
-                    <field name="product_ids"/>
-                    <field name="product_qty"/>
-                    <field name="date"/>
-                    <field name="lot_id"/>
-                    <field name="state"/>
-                    <field name="notes"/>
-
-                    <separator/>
-                    <group expand="1" string="Group By">
-                        <filter name="group_by_picking" string="Picking" context="{'group_by':'picking_id'}"/>
-                        <filter name="group_by_partner" string="Partner" context="{'group_by':'partner_id'}"/>
-                        <filter name="group_by_product" string="Product" context="{'group_by':'product_ids'}"/>
-                        <filter name="group_by_date" string="Date" context="{'group_by':'date'}"/>
-                        <filter name="group_by_lot" string="Lot" context="{'group_by':'lot_id'}"/>
-                        <filter name="group_by_state" string="State" context="{'group_by':'state'}"/>
-                    </group>
-                </search>
-            </field>
-        </record>
-
-
-        <!-- Gate Pass Form View -->
+        <!-- Form View for Gate Pass -->
         <record id="view_gate_pass_form" model="ir.ui.view">
             <field name="name">gate.pass.form</field>
             <field name="model">gate.pass</field>
             <field name="arch" type="xml">
-                <form string="Gate Pass" chatter="true">
-                    <header>
-                        <field name="state" widget="statusbar"
-                               statusbar_visible="waiting_approval,approved"
-                               clickable="1"/>
+                <form string="Gate Pass">
 
-                        <!-- Approve Button -->
-                        <button name="action_approve"
+                    <header>
+                        <button name="action_approve_gate_pass"
                                 string="Approve"
                                 type="object"
                                 class="btn-primary"
-                                attrs="{'invisible': [('can_user_approve', '=', False), '|', ('state', '!=', 'draft')]}"/>
+                                attrs="{'invisible': [('approved', '=', True)]}"/>
+
+
                     </header>
+
 
                     <sheet>
                         <group>
-                            <field name="can_user_approve" invisible="1"/>
                             <field name="name" readonly="1"/>
-                            <field name="picking_id"/>
-                            <field name="partner_id"/>
-                            <field name="product_ids"/>
-                            <field name="product_qty"/>
+                            <field name="picking_id" widget="many2many_tags"/>
+                            <field name="partner_id" domain="[('supplier_rank','&gt;', 0)]"/>
                             <field name="date"/>
-                            <field name="lot_id"/>
                             <field name="notes"/>
                         </group>
+
+                        <field name="line_ids">
+                            <tree editable="bottom">
+                                <field name="mo_ref"/>
+                                <field name="product_id" readonly="1"/>
+                                <field name="quantity_manual"/>
+                            </tree>
+                        </field>
+
+                        <group>
+                            <field name="total_quantity" readonly="1"/>
+                            <field name="approved" readonly="1"/>
+                        </group>
                     </sheet>
+
+
                     <div class="oe_chatter">
                         <field name="message_follower_ids" widget="mail_followers"/>
-                        <field name="activity_ids" widget="mail_thread"/>
                         <field name="message_ids" widget="mail_thread"/>
+                        <field name="activity_ids" widget="mail_activity"/>
                     </div>
                 </form>
             </field>
         </record>
 
-        <!-- Wizard Form View -->
-        <record id="view_gate_pass_wizard_form" model="ir.ui.view">
-            <field name="name">gate.pass.wizard.form</field>
-            <field name="model">gate.pass.wizard</field>
+        <!-- Tree View for Gate Pass Line -->
+        <record id="view_gate_pass_line_tree" model="ir.ui.view">
+            <field name="name">gate.pass.line.tree</field>
+            <field name="model">gate.pass.line</field>
             <field name="arch" type="xml">
-                <form string="Gate Pass Wizard">
-                    <group>
-                        <field name="picking_id" readonly="1"/>
-                        <field name="date"/>
-                        <field name="product_id" widget="many2many_tags"/>
-                        <field name="partner_id"/>
-                        <field name="product_qty" readonly="1"/>
-                        <field name="lot_id" readonly="1"/>
-                        <field name="notes"/>
-                    </group>
-                    <footer>
-                        <button name="action_confirm_gate_pass"
-                                string="Confirm"
-                                type="object"
-                                class="btn-primary"/>
-                        <button string="Cancel" special="cancel" class="btn-secondary"/>
-                    </footer>
-                </form>
+                <tree string="Gate Pass Lines">
+                    <field name="gate_pass_id"/>
+                    <field name="mo_ref"/>
+                    <field name="product_id"/>
+                    <field name="quantity_manual"/>
+                </tree>
             </field>
         </record>
 
         <!-- Action -->
-        <record id="action_gate_pass_all" model="ir.actions.act_window">
+        <record id="action_gate_pass" model="ir.actions.act_window">
             <field name="name">Gate Passes</field>
             <field name="res_model">gate.pass</field>
             <field name="view_mode">tree,form</field>
+            <field name="views" eval="[
+                (ref('view_gate_pass_tree'), 'tree'),
+                (ref('view_gate_pass_form'), 'form')
+            ]"/>
         </record>
 
-        <menuitem id="menu_gate_pass_root"
-                  name="Gate Passes"
-                  sequence="30"
-                  action="action_gate_pass_all"
-                  icon="/gate_pass/static/description/gatepass.png"/>
-
+        <!-- Menu -->
+        <menuitem id="menu_gate_pass_root" name="Gate Passes"/>
+        <menuitem id="menu_gate_pass_main" name="Manage Gate Passes"
+                  parent="menu_gate_pass_root" action="action_gate_pass"/>
 
     </data>
 </odoo>

@@ -22,9 +22,10 @@
     'data': [
         'security/ir.model.access.csv',
         'views/gate_pass_views.xml',
-        'views/gatepass.xml',
+        # 'views/gatepass.xml',
         'views/gatepassSetting.xml',
-        'views/gate_pass_wizard_view.xml',
+        # 'views/gate_pass_wizard_view.xml',
+
         'reports/gate_pass_views.xml',
         'sequence/sequence.xml',
     ],

@@ -16,7 +16,7 @@
                                 <div class="col-6">
                                     <label for="gate_pass_max_amount" class="form-label fw-bold">Minimum Quantity</label>
                                     <div class="text-muted small">
-                                        Minimum Quantity
+                                        Maximum Quantity
                                     </div>
                                 </div>
 

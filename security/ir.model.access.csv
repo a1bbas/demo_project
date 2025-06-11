@@ -1,3 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_gate_pass_user,access.gate.pass.user,model_gate_pass,,1,1,1,1
-access_gate_pass_wizard_user,access.gate.pass.wizard.user,model_gate_pass_wizard,,1,1,1,1
+access_gate_pass_user,gateway.pass.user,model_gate_pass,,1,1,1,1
+access_gate_pass_line_user,gateway.pass.line.user,model_gate_pass_line,,1,1,1,1
