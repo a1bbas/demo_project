@@ -1,7 +1,25 @@
 from flask import Flask,render_template,request,redirect,url_for,session,flash
+from flask_sqlalchemy import SQLAlchemy
 
 app = Flask(__name__)
 app.secret_key = "myhello"
+
+
+# Database configuration
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+db = SQLAlchemy(app)
+
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100))
+    email = db.Column(db.String(120), unique=True)
+
+    def __repr__(self):
+        return f"<User {self.name}>"
+
+
 
 @app.route("/")
 def home():
@@ -43,4 +61,5 @@ def test():
     return render_template("new.html")
 
 if __name__ == "__main__":
+    db.create_all()
     app.run(debug=True)
