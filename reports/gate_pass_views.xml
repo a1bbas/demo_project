@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report Action -->
+    <report
+        id="report_gate_pass"
+        model="gate.pass"
+        string="Gate Pass"
+        report_type="qweb-pdf"
+        name="gate_pass.report_gate_pass_template"
+        file="gate_pass.report_gate_pass_template"
+        print_report_name="'Gate Pass - %s' % (object.name)"
+    />
+
+    <!-- QWeb Report Template -->
+    <template id="report_gate_pass_template">
+        <t t-name="gate_pass.report_gate_pass_template">
+            <t t-call="web.basic_layout">
+                <main style="font-family: Arial, Helvetica, sans-serif;">
+
+                    <!-- Header -->
+                    <div style="text-align: center; font-size: 25px; font-weight: bold; margin-bottom: 6px; letter-spacing: 3px;">
+                        RHEIN ENTERPRISES (PVT) LTD.
+                    </div>
+
+                    <div style="text-align: center; font-size: 25px; font-weight: bold; margin-top: 10px; letter-spacing: 3px;">
+                        Gate Pass
+                    </div>
+
+                    <t t-foreach="docs" t-as="doc">
+                        <table style="width: 100%; font-size: 13px; border-collapse: collapse; margin-top: 20px;">
+                            <!-- Code & Date -->
+                            <tr>
+                                <td style="padding: 4px 8px; font-weight: bold; width: 15%;">Code:</td>
+                                <td style="padding: 4px 8px; width: 35%;">
+                                    <t t-esc="doc.name"/>
+                                </td>
+                                <td style="padding: 4px 8px; font-weight: bold; width: 15%;">Date:</td>
+                                <td style="padding: 4px 8px; width: 35%;">
+                                    <t t-esc="doc.date and doc.date.strftime('%d-%m-%Y') or ''"/>
+                                </td>
+                            </tr>
+
+                            <!-- Partner -->
+                            <tr>
+                                <td style="padding: 4px 8px; font-weight: bold;">Partner:</td>
+                                <td style="padding: 4px 8px;" colspan="3">
+                                    <t t-esc="doc.partner_id.name or '-'"/>
+                                </td>
+                            </tr>
+
+                            <!-- Products Table with MO References -->
+                            <tr>
+                                <td style="padding: 4px 8px; font-weight: bold; vertical-align: top;">Products Detail:</td>
+                                <td colspan="3" style="padding: 4px 8px;">
+                                    <table style="width: 100%; font-size: 13px; border: 1px solid #ccc; border-collapse: collapse;">
+                                        <thead>
+                                            <tr style="background-color: #f2f2f2;">
+                                                <th style="padding: 6px; border: 1px solid #ccc;">MO Reference</th>
+                                                <th style="padding: 6px; border: 1px solid #ccc;">Product Code</th>
+                                                <th style="padding: 6px; border: 1px solid #ccc;">Product Description</th>
+                                                <th style="padding: 6px; border: 1px solid #ccc;">Quantity</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="doc.line_ids" t-as="line">
+                                                <tr>
+                                                    <td style="padding: 6px; border: 1px solid #ccc;">
+                                                        <t t-esc="line.mo_ref.name or '-'"/>
+                                                    </td>
+                                                    <td style="padding: 6px; border: 1px solid #ccc;">
+                                                        <t t-esc="line.product_id.default_code or '-'"/>
+                                                    </td>
+                                                    <td style="padding: 6px; border: 1px solid #ccc;">
+                                                        <t t-esc="line.product_id.name or '-'"/>
+                                                    </td>
+                                                    <td style="padding: 6px; border: 1px solid #ccc; text-align: right;">
+                                                        <t t-esc="line.quantity_manual or 0"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+
+                            <!-- Notes -->
+                            <tr>
+                                <td style="padding: 4px 8px; font-weight: bold;">Notes:</td>
+                                <td style="padding: 4px 8px;" colspan="3">
+                                    <t t-esc="doc.notes or '-'"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </t>
+
+                    <!-- Footer Signatures -->
+                    <div style="margin-top: 50px; font-size: 12px; color: #444;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="padding: 10px 8px; width: 33%;">
+                                    <p style="margin: 0;">Incharge Signature:</p>
+                                    <div style="border-bottom: 1px solid #999; width: 80%; height: 20px;"></div>
+                                </td>
+                                <td style="padding: 10px 8px; width: 33%;">
+                                    <p style="margin: 0;">Vendor:</p>
+                                    <div style="border-bottom: 1px solid #999; width: 80%; height: 20px;"></div>
+                                </td>
+                                <td style="padding: 10px 8px; text-align: right; width: 34%;">
+                                    <p style="margin: 0;">Printed by: <t t-esc="user.name"/></p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                </main>
+            </t>
+        </t>
+    </template>
+</odoo>

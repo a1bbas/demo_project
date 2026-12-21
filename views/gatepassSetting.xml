@@ -1,0 +1,38 @@
+<odoo>
+    <record id="res_config_settings_view_form_inherit_gate_pass" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.gate.pass</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+
+                <div class="app_settings_block" data-string="Gate Pass Settings" string="Gate Pass Settings">
+                    <h2 class="mb-4">Gate Pass Settings</h2>
+
+                    <div class="row mt-3 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="row align-items-center">
+                                <!-- Left: Label and Description -->
+                                <div class="col-6">
+                                    <label for="gate_pass_max_amount" class="form-label fw-bold">Minimum Quantity</label>
+                                    <div class="text-muted small">
+                                        Maximum Quantity
+                                    </div>
+                                </div>
+
+                                <!-- Right: Input Field -->
+                                <div class="col-6">
+                                    <field name="gate_pass_max_amount" class="form-control"/>
+                                    <!-- For testing or plain HTML, you can use:
+                                    <input type="number" id="gate_pass_max_amount" class="form-control" /> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </xpath>
+        </field>
+    </record>
+</odoo>
